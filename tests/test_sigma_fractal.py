@@ -1,5 +1,5 @@
 import math, unittest
-from src.sigma_fractal import occupied_cells, exact_box_counts, box_dimension, summary
+from src.sigma_fractal import occupied_cells, exact_box_counts, box_dimension, summary, measured_box_counts
 
 class SigmaFractalTests(unittest.TestCase):
     def test_exact_cardinality(self):
@@ -24,5 +24,17 @@ class SigmaFractalTests(unittest.TestCase):
         for bad in (-1,7):
             with self.assertRaises(ValueError):occupied_cells(bad)
         with self.assertRaises(TypeError):occupied_cells(1.5)
+
+    def test_independent_recursive_construction(self):
+        cells={(0,0)}
+        for depth in range(6):
+            self.assertEqual(set(occupied_cells(depth)),cells)
+            cells={(3*x+a,3*y+b) for x,y in cells for a in range(3) for b in range(3) if (a,b)!=(1,1)}
+    def test_measured_aligned_counts(self):
+        for depth in range(6):
+            self.assertEqual(measured_box_counts(depth),exact_box_counts(depth))
+        self.assertIsNone(box_dimension(0))
+    def test_depth_one_measured_slope(self):
+        self.assertAlmostEqual(box_dimension(1),math.log(8)/math.log(3),places=12)
 
 if __name__=="__main__":unittest.main()

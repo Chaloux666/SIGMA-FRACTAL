@@ -30,3 +30,7 @@ The tests verify exact cardinality, grid bounds, central-hole removal, exact mul
 ## Publication status
 
 Experimental public reference. No repository-level license is granted by this README; redistribution remains subject to an explicit license decision and provenance review.
+
+## Independent finite-grid qualification
+
+The measured counts now come from occupied cells at every aligned scale rather than evaluating the analytic formula directly. An independent recursive constructor checks exact sets through depth 5. At depth zero no slope is identifiable; the estimate is null. This is a known Sierpiński carpet reference, not an original mathematical discovery or a dimension estimate of SIGMA random walks.

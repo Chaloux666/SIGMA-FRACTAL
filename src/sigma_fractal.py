@@ -33,15 +33,22 @@ def exact_box_counts(depth:int):
     validate_depth(depth)
     return [{"k":k,"epsilon":3.0**(-k),"boxes":8**k} for k in range(depth+1)]
 
+def measured_box_counts(depth:int):
+    """Count occupied aligned boxes from actual generated cells."""
+    cells=occupied_cells(depth)
+    return [{"k":k,"epsilon":3.0**(-k),
+             "boxes":len({(x//(3**(depth-k)),y//(3**(depth-k))) for x,y in cells})}
+            for k in range(depth+1)]
+
 def box_dimension(depth:int):
     validate_depth(depth)
-    if depth==0:return 0.0
-    rows=exact_box_counts(depth)[1:]
+    if depth==0:return None
+    rows=measured_box_counts(depth)
     xs=[math.log(1/r["epsilon"]) for r in rows]
     ys=[math.log(r["boxes"]) for r in rows]
     xm=sum(xs)/len(xs);ym=sum(ys)/len(ys)
     den=sum((x-xm)**2 for x in xs)
-    if den==0:return math.log(8)/math.log(3)
+    if den==0:raise ValueError("insufficient measured scales")
     return sum((x-xm)*(y-ym) for x,y in zip(xs,ys))/den
 
 def summary(depth:int):
@@ -53,6 +60,7 @@ def summary(depth:int):
         "occupied_cells":len(cells),
         "expected_cells":8**depth,
         "exact_box_counts":exact_box_counts(depth),
+        "measured_box_counts":measured_box_counts(depth),
         "estimated_dimension":box_dimension(depth),
         "analytic_dimension":math.log(8)/math.log(3),
         "scope":"finite aligned construction; not a claim about unrelated SIGMA trajectories",
