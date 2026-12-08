@@ -34,3 +34,7 @@ Experimental public reference. No repository-level license is granted by this RE
 ## Independent finite-grid qualification
 
 The measured counts now come from occupied cells at every aligned scale rather than evaluating the analytic formula directly. An independent recursive constructor checks exact sets through depth 5. At depth zero no slope is identifiable; the estimate is null. This is a known Sierpiński carpet reference, not an original mathematical discovery or a dimension estimate of SIGMA random walks.
+
+## Reproduction receipt
+
+The candidate commit `a708bb6ab8c392d61640dafdd0dd2ad002cc423a` passed [reference qualification run 48139989447](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48139989447) and [documentation run 48139989267](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48139989267). Reproduce from that commit or replay tests on any later revision. Scope: finite aligned Sierpiński grids, independent recursive construction and bounded depth. No claim about the separate angular random walk or physical systems. Release remains contingent on review and explicit licensing.
