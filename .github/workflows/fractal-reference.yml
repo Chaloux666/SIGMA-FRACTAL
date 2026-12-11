@@ -1,7 +1,7 @@
 name: SIGMA-FRACTAL reference qualification
 on:
   push:
-    branches: ['main', 'feature/executable-fractal-reference-20261208']
+    branches: ['main', 'feature/executable-fractal-reference-20261208', 'review/**']
   pull_request:
 permissions:
   contents: read
