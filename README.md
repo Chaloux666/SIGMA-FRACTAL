@@ -1,22 +1,40 @@
 # SIGMA-FRACTAL · Geometric Research
 
-![CSU–Ω Research Lab](https://raw.githubusercontent.com/Chaloux666/michael-chaloux-stark/main/assets/csu-omega-banner.svg)
+**Executable bounded reference: exact Sierpiński-carpet construction on an integer 3-adic grid.**
 
-**Historical documentation and research questions in recursive geometry.**
+This repository started as historical documentation. The new reference implementation gives the project one explicit, falsifiable fractal mechanism without transferring claims from unrelated historical systems.
 
-[Research Lab](https://github.com/Chaloux666/michael-chaloux-stark) · [Project atlas](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/PROJECTS.md) · [Related research](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/GEOMETRY.md) · [Reproducibility](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/METHOD.md)
+## What is implemented
 
-## Historical project description
+`src/sigma_fractal.py` constructs the finite depth-`d` Sierpiński carpet. At each ternary digit position, a cell is removed when both coordinate digits equal 1. Therefore the depth-`d` construction has exactly `8^d` occupied cells in a `3^d × 3^d` grid.
 
-Dépôt historique de recherche « FRACTAL_HYBRIDE ». Cette version publique est un espace documentaire initial : aucun code exécutable, résultat expérimental ou environnement de reproduction n'est présent. Aucun caractère fractal, quantique ou cognitif n'est établi par ce dépôt.
+For aligned box scales `epsilon = 3^-k`, the construction has exactly `N(epsilon)=8^k` boxes, giving the reference dimension
 
-Pour un exemple logiciel public distinct, consulter [SIGMA](https://github.com/Chaloux666/SIGMA), qui contient une marche aléatoire angulaire et ses tests. Ce lien ne présume pas une équivalence des architectures. Aucune licence générale n'est déclarée ici.
+`log(8) / log(3) ≈ 1.8927892607`.
 
+This is an exact property of this reference construction. It does not establish a fractal dimension for SIGMA's separate angular random walk, nor any quantum, sentient, cosmological or cognitive property.
 
-## Research collaboration
+## Reproduce
 
-Explore the [public reference lab](https://github.com/Chaloux666/michael-chaloux-stark/tree/main/lab) and the [evidence ledger](https://github.com/Chaloux666/michael-chaloux-stark/blob/main/research/EVIDENCE.md). Contributions should identify an exact statement, test, baseline and limitation. This link does not merge repositories or transfer licenses.
+```bash
+python -m unittest discover -s tests -v
+python -m src.sigma_fractal --depth 5 --json
+```
 
-## Qualification and contribution
+Depth is deliberately bounded to 0–6. The implementation uses only the Python standard library.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for reproducible contributions and [SECURITY.md](SECURITY.md) for private reporting. The documentation workflow checks tracked local links and UTF-8 text; it does not certify experimental claims or external links.
+## Qualification
+
+The tests verify exact cardinality, grid bounds, central-hole removal, exact multiscale box counts, the analytical dimension, summary consistency, and invalid-input rejection.
+
+## Publication status
+
+Experimental public reference. No repository-level license is granted by this README; redistribution remains subject to an explicit license decision and provenance review.
+
+## Independent finite-grid qualification
+
+The measured counts now come from occupied cells at every aligned scale rather than evaluating the analytic formula directly. An independent recursive constructor checks exact sets through depth 5. At depth zero no slope is identifiable; the estimate is null. This is a known Sierpiński carpet reference, not an original mathematical discovery or a dimension estimate of SIGMA random walks.
+
+## Reproduction receipt
+
+The candidate commit `a708bb6ab8c392d61640dafdd0dd2ad002cc423a` passed [reference qualification run 48139989447](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48139989447) and [documentation run 48139989267](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48139989267). Reproduce from that commit or replay tests on any later revision. Scope: finite aligned Sierpiński grids, independent recursive construction and bounded depth. No claim about the separate angular random walk or physical systems. Release remains contingent on review and explicit licensing.
