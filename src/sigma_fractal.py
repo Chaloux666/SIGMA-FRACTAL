@@ -35,15 +35,24 @@ def exact_box_counts(depth:int):
 
 def measured_box_counts(depth:int):
     """Count occupied aligned boxes from actual generated cells."""
-    cells=occupied_cells(depth)
-    return [{"k":k,"epsilon":3.0**(-k),
-             "boxes":len({(x//(3**(depth-k)),y//(3**(depth-k))) for x,y in cells})}
-            for k in range(depth+1)]
+    return _measure_cells(occupied_cells(depth), depth)
+
+
+def _measure_cells(cells, depth):
+    rows = []
+    for k in range(depth + 1):
+        stride = 3 ** (depth - k)
+        boxes = len({(x // stride, y // stride) for x, y in cells})
+        rows.append({"k": k, "epsilon": 3.0 ** (-k), "boxes": boxes})
+    return rows
 
 def box_dimension(depth:int):
     validate_depth(depth)
     if depth==0:return None
-    rows=measured_box_counts(depth)
+    return _fit_dimension(measured_box_counts(depth))
+
+
+def _fit_dimension(rows):
     xs=[math.log(1/r["epsilon"]) for r in rows]
     ys=[math.log(r["boxes"]) for r in rows]
     xm=sum(xs)/len(xs);ym=sum(ys)/len(ys)
@@ -53,6 +62,7 @@ def box_dimension(depth:int):
 
 def summary(depth:int):
     cells=occupied_cells(depth)
+    measured = _measure_cells(cells, depth)
     return {
         "model":"Sierpinski carpet exact integer-grid reference",
         "depth":depth,
@@ -60,8 +70,8 @@ def summary(depth:int):
         "occupied_cells":len(cells),
         "expected_cells":8**depth,
         "exact_box_counts":exact_box_counts(depth),
-        "measured_box_counts":measured_box_counts(depth),
-        "estimated_dimension":box_dimension(depth),
+        "measured_box_counts":measured,
+        "estimated_dimension":_fit_dimension(measured) if depth else None,
         "analytic_dimension":math.log(8)/math.log(3),
         "scope":"finite aligned construction; not a claim about unrelated SIGMA trajectories",
     }
