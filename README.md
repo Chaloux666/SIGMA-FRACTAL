@@ -38,3 +38,5 @@ The measured counts now come from occupied cells at every aligned scale rather t
 ## Reproduction receipt
 
 The candidate commit `a708bb6ab8c392d61640dafdd0dd2ad002cc423a` passed [reference qualification run 48139989447](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48139989447) and [documentation run 48139989267](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48139989267). Reproduce from that commit or replay tests on any later revision. Scope: finite aligned Sierpiński grids, independent recursive construction and bounded depth. No claim about the separate angular random walk or physical systems. Release remains contingent on review and explicit licensing.
+
+The optimized finite-grid summary was qualified on main at `6bc891199f293ab956cafe29e51b3cfb7580006e` by the [reference run](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48840632162) and the [documentation run](https://github.com/Chaloux666/SIGMA-FRACTAL/actions/runs/48840632028).
