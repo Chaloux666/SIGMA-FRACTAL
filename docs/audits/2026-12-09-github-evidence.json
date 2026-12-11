@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "repository": "Chaloux666/SIGMA-FRACTAL",
+  "scope": "GitHub API observations before this evidence commit; no local test execution or independent review implied.",
+  "main": {
+    "sha": "a9a113729bb92565ac867499fb9ebe9e127a501f",
+    "protected_reported": false,
+    "required_status_checks_reported": []
+  },
+  "open_pr_numbers": [
+    5,
+    4,
+    3
+  ],
+  "draft_pr_numbers": [
+    5,
+    3
+  ],
+  "audit_baseline": {
+    "pr": 5,
+    "head_sha": "34a84bfd1ade2fecbec004a30a6f56da6c5335cd",
+    "successful_run_ids": [
+      48205126820,
+      48205087998
+    ]
+  },
+  "security_candidate": {
+    "pr": 4,
+    "head_sha": "65c84be80800d2d30cf29c46f40fc070670b0dcc",
+    "successful_run_ids": [
+      48155497325,
+      48155482426
+    ],
+    "submitted_reviews": 0,
+    "merge_authorized_by_this_record": false
+  },
+  "qualification_gates": [
+    "Review exact PR #4 head and documentation integrity tests.",
+    "PR #3 executable fractal reference is draft; exact domain, independent oracle, bounded termination and reproducible benchmark must be qualified separately from Markdown integrity.",
+    "Root listing has no explicit LICENSE; confirm rights before distribution."
+  ],
+  "global_gate": "Require current exact-head CI, independent review, applicable branch protection/ruleset verification and source/provenance review. No automatic merge. Recheck CI after this evidence commit; prior runs do not attest the new head.",
+  "source_urls": {
+    "main": "https://api.github.com/repos/Chaloux666/SIGMA-FRACTAL/branches/main",
+    "pulls": "https://github.com/Chaloux666/SIGMA-FRACTAL/pulls",
+    "actions": "https://github.com/Chaloux666/SIGMA-FRACTAL/actions"
+  }
+}
