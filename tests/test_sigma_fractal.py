@@ -14,6 +14,18 @@ class SigmaFractalTests(unittest.TestCase):
         self.assertIn((0,0),cells)
     def test_exact_box_counts(self):
         self.assertEqual([r["boxes"] for r in exact_box_counts(5)],[1,8,64,512,4096,32768])
+    def test_summary_at_both_depth_limits(self):
+        self.assertIsNone(summary(0)["estimated_dimension"])
+        largest = summary(6)
+        self.assertEqual((largest["grid_side"], largest["occupied_cells"]), (729, 262144))
+        self.assertEqual(largest["measured_box_counts"], largest["exact_box_counts"])
+
+    def test_summary_reuses_the_measured_grid(self):
+        from unittest.mock import patch
+        with patch("src.sigma_fractal.occupied_cells", wraps=occupied_cells) as generate:
+            summary(4)
+        generate.assert_called_once_with(4)
+
     def test_dimension_matches_analytic_value(self):
         self.assertAlmostEqual(box_dimension(5),math.log(8)/math.log(3),places=12)
     def test_summary_consistency(self):
