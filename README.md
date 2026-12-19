@@ -29,7 +29,7 @@ The tests verify exact cardinality, grid bounds, central-hole removal, exact mul
 
 ## Publication status
 
-Experimental public reference. No repository-level license is granted by this README; redistribution remains subject to an explicit license decision and provenance review.
+Experimental public reference. The original SIGMA-FRACTAL implementation is licensed under [MIT](LICENSE). Third-party material keeps its original terms; no release is implied.
 
 ## Independent finite-grid qualification
 
