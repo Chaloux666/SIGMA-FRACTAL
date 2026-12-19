@@ -1,5 +1,9 @@
 # SIGMA-FRACTAL · Geometric Research
 
+![SIGMA-FRACTAL — Tapis de Sierpiński · grille entière](assets/research-cover.svg)
+
+[Reproduire](#reproduce) · [Reçu de qualification](docs/audits/2026-12-19-test-receipt.md) · [Licence MIT](LICENSE)
+
 **Executable bounded reference: exact Sierpiński-carpet construction on an integer 3-adic grid.**
 
 This repository started as historical documentation. The new reference implementation gives the project one explicit, falsifiable fractal mechanism without transferring claims from unrelated historical systems.
